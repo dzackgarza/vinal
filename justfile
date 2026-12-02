@@ -1,7 +1,7 @@
-# Run the fast commit check; the commit hook runs this
+[private]
 test-commit:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
 
-# Run the fast push check; the push hook runs this
+[private]
 test-push:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-push

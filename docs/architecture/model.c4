@@ -1,0 +1,94 @@
+specification {
+ element repository
+ element subsystem
+ element library
+ element externalProcess
+ element datastore
+ tag owned
+ tag external
+ tag build
+ tag test
+ tag legacy
+}
+model {
+ project = repository "vinal" {
+  #owned
+  description "Installed Sage root-search library and separately retained SymPy implementation."
+  metadata { sourceRevision "dbc34fa33a02852eea571c9fabe3476ff3e14dc8" }
+  sage_engine = library "Installed Sage engine" { #owned
+   description "Construct lattice data, enumerate/filter roots, track bounded search and completion."
+   metadata { sourcePaths ["src/sage/vinal.py"] entrypoints ["VinAl", "VinAl.FindRoots"] state "Root list, candidate data, complete/truncated flags" }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/vinal.py
+  }
+  numeric_solver = subsystem "Quadratic numerical enumeration" { #owned
+   description "Recursive solution enumeration using NumPy and SciPy continuous minima."
+   metadata { sourcePaths ["src/sage/qsolve.py"] }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/qsolve.py
+  }
+  sympy_engine = library "Separate SymPy engine" { #owned
+   description "Root search in diagonal coordinates with optional Sage method substitution."
+   metadata { sourcePaths ["src/sympy/vinal.py"] entrypoints ["VinAl", "VinAl.run"] }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/vinal.py
+  }
+  coordinates = subsystem "Lattice coordinates and forms" { #owned
+   description "SymPy diagonal bases, lattice shifts, bilinear forms and cached coordinate data."
+   metadata { sourcePaths ["src/sympy/lattice.py", "src/sympy/forms.py", "src/sympy/__init__.py"] }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/lattice.py
+  }
+  cones = subsystem "Ray and cone operations" { #owned
+   description "Ray-set reduction and dual-cone tests delegated to pycddlib."
+   metadata { sourcePaths ["src/sympy/cone.py"] }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/cone.py
+  }
+  sum_solver = subsystem "Diagonal sum enumeration" { #owned
+   description "Function and class alternatives for bounded sums with rational offsets."
+   metadata { sourcePaths ["src/sympy/qsolve.py", "src/sympy/qsolve_class.py"] }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/qsolve.py
+  }
+  sage_blocks = subsystem "Sage-backed alternative blocks" { #owned #legacy
+   description "Bound-method replacements and copied numerical solver for SymPy engine."
+   metadata { sourcePaths ["src/sympy/blocks_sage_original.py", "src/sympy/qsolve_sage.py"] }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/blocks_sage_original.py
+  }
+  coxiter_adapter = subsystem "CoxIter file and process adapters" { #owned
+   description "Encode graphs, run coxiter -fv and parse finite-covolume text response."
+   metadata { sourcePaths ["src/sage/coxiter.py", "src/sympy/coxiter.py"] state "graph.txt and answer.txt under selected CoxIter directory" }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/coxiter.py
+  }
+  validation = subsystem "Tests and experiment drivers" { #owned #test
+   description "Sage test and usage scripts; SymPy tests, lattice fixtures, probes and profiling drivers."
+   metadata { sourcePaths ["tests/", "src/sympy/tests.py", "src/sympy/test-*.py", "src/sympy/main.py", "src/sympy/examples.py", "src/sympy/inf_symm.py", "src/sympy/lattices.yaml"] }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/tests/test_U.py
+  }
+  tooling = subsystem "Distribution and development" { #owned #build
+   description "Setuptools packages Sage modules; separate SymPy requirements and shared QC recipes."
+   metadata { sourcePaths ["pyproject.toml", "justfile", ".devcontainer/", ".gitmodules", ".gitignore", "src/sympy/requirements.txt", "src/CoxIter/.gitignore", "local/.gitignore"] }
+   link https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/pyproject.toml
+  }
+ }
+ sage = library "SageMath" { #external description "Lattice, matrix, vector and cone implementations used by Sage routes." }
+ numeric = library "Numerical and symbolic libraries" { #external description "NumPy, SciPy, SymPy and pycddlib provide numerical, symbolic and polyhedral operations." }
+ coxiter = externalProcess "CoxIter executable" { #external description "Separate program consuming graph text and producing completion response." }
+ project.sage_engine -> project.numeric_solver "Solve each root-decomposition equation" { metadata { evidence "src/sage/vinal.py:Roots_decomposed_into" } }
+ project.numeric_solver -> numeric "Use arrays and conjugate-gradient minima" { metadata { evidence "src/sage/qsolve.py:qform_minimum/qsolve" } }
+ project.sage_engine -> sage "Build lattices and dual cones" { metadata { evidence "src/sage/vinal.py:VinAl.__init__/FundCone/is_FundPoly" } }
+ project.sage_engine -> project.coxiter_adapter "Optionally delegate completion" { metadata { evidence "src/sage/vinal.py:is_FundPoly" } }
+ project.sympy_engine -> project.coordinates "Inherit coordinate and shift model" { metadata { evidence "src/sympy/vinal.py:class VinAl(Lattice)" } }
+ project.coordinates -> numeric "Use symbolic matrices and arithmetic" { metadata { evidence "src/sympy/lattice.py; forms.py:SymPy imports" } }
+ project.sympy_engine -> project.sum_solver "Enumerate roots with fixed shift" { metadata { evidence "src/sympy/vinal.py:roots_with_shift" } }
+ project.sympy_engine -> project.cones "Construct fundamental ray cone" { metadata { evidence "src/sympy/vinal.py:fundamental_cone" } }
+ project.cones -> numeric "Convert inequalities to dual generators" { metadata { evidence "src/sympy/cone.py:dual" } }
+ project.sympy_engine -> project.sage_blocks "Bind alternative Sage methods when selected" { metadata { evidence "src/sympy/vinal.py:VinAl.__init__" } }
+ project.sage_blocks -> sage "Use Sage cones and vectors" { metadata { evidence "src/sympy/blocks_sage_original.py:fundamental_cone" } }
+ project.sympy_engine -> project.coxiter_adapter "Check completion of accumulated roots" { metadata { evidence "src/sympy/vinal.py:finished" } }
+ project.coxiter_adapter -> coxiter "Write graph, execute shell command and parse answer file" { metadata { evidence "src/sage/coxiter.py:run; src/sympy/coxiter.py:run" } }
+ project.tooling -> project.sage_engine "Install three top-level Sage modules" { metadata { evidence "pyproject.toml:tool.setuptools" } }
+ project.validation -> project.sage_engine "Run root-count and usage scenarios" { metadata { evidence "tests/test_U.py" } }
+ project.validation -> project.sympy_engine "Exercise root and form drivers" { metadata { evidence "src/sympy/tests.py; src/sympy/main.py" } }
+}
+views {
+ view index { title "Repository engines and external dependencies" include * autoLayout TopBottom }
+ view sage_path of project { title "Installed Sage execution path" include project.sage_engine, project.numeric_solver, project.coxiter_adapter, sage, numeric, coxiter autoLayout TopBottom }
+ view sympy_path of project { title "Separate SymPy execution path" include project.sympy_engine, project.coordinates, project.cones, project.sum_solver, project.sage_blocks, project.coxiter_adapter, numeric, coxiter autoLayout TopBottom }
+ view development of project { title "Distribution and validation" include project.tooling, project.validation, project.sage_engine, project.sympy_engine autoLayout TopBottom }
+}

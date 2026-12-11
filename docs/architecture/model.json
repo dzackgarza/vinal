@@ -1,0 +1,1636 @@
+{
+  "_stage": "computed",
+  "projectId": "dzackgarza-vinal",
+  "project": {
+    "id": "dzackgarza-vinal",
+    "title": "VinAl implementation architecture",
+    "metadata": {
+      "description": "Current source-derived architecture. Responsibilities, evidence, entrypoints, state, and source coverage are documented in ../../ARCHITECTURE.md."
+    }
+  },
+  "specification": {
+    "tags": {
+      "build": {
+        "color": "tomato"
+      },
+      "external": {
+        "color": "grass"
+      },
+      "legacy": {
+        "color": "blue"
+      },
+      "owned": {
+        "color": "ruby"
+      },
+      "test": {
+        "color": "orange"
+      }
+    },
+    "elements": {
+      "repository": {
+        "style": {}
+      },
+      "subsystem": {
+        "style": {}
+      },
+      "library": {
+        "style": {}
+      },
+      "externalProcess": {
+        "style": {}
+      },
+      "datastore": {
+        "style": {}
+      }
+    },
+    "relationships": {},
+    "deployments": {},
+    "metadataKeys": [
+      "entrypoints",
+      "evidence",
+      "sourcePaths",
+      "sourceRevision",
+      "state"
+    ],
+    "customColors": {}
+  },
+  "elements": {
+    "project": {
+      "metadata": {
+        "sourceRevision": "dbc34fa33a02852eea571c9fabe3476ff3e14dc8"
+      },
+      "style": {},
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Installed Sage root-search library and separately retained SymPy implementation."
+      },
+      "title": "vinal",
+      "kind": "repository",
+      "id": "project"
+    },
+    "sage": {
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "description": {
+        "txt": "Lattice, matrix, vector and cone implementations used by Sage routes."
+      },
+      "title": "SageMath",
+      "kind": "library",
+      "id": "sage"
+    },
+    "numeric": {
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "description": {
+        "txt": "NumPy, SciPy, SymPy and pycddlib provide numerical, symbolic and polyhedral operations."
+      },
+      "title": "Numerical and symbolic libraries",
+      "kind": "library",
+      "id": "numeric"
+    },
+    "coxiter": {
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "description": {
+        "txt": "Separate program consuming graph text and producing completion response."
+      },
+      "title": "CoxIter executable",
+      "kind": "externalProcess",
+      "id": "coxiter"
+    },
+    "project.sage_engine": {
+      "metadata": {
+        "sourcePaths": "src/sage/vinal.py",
+        "entrypoints": [
+          "VinAl",
+          "VinAl.FindRoots"
+        ],
+        "state": "Root list, candidate data, complete/truncated flags"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/vinal.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Construct lattice data, enumerate/filter roots, track bounded search and completion."
+      },
+      "title": "Installed Sage engine",
+      "kind": "library",
+      "id": "project.sage_engine"
+    },
+    "project.numeric_solver": {
+      "metadata": {
+        "sourcePaths": "src/sage/qsolve.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/qsolve.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Recursive solution enumeration using NumPy and SciPy continuous minima."
+      },
+      "title": "Quadratic numerical enumeration",
+      "kind": "subsystem",
+      "id": "project.numeric_solver"
+    },
+    "project.sympy_engine": {
+      "metadata": {
+        "sourcePaths": "src/sympy/vinal.py",
+        "entrypoints": [
+          "VinAl",
+          "VinAl.run"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/vinal.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Root search in diagonal coordinates with optional Sage method substitution."
+      },
+      "title": "Separate SymPy engine",
+      "kind": "library",
+      "id": "project.sympy_engine"
+    },
+    "project.coordinates": {
+      "metadata": {
+        "sourcePaths": [
+          "src/sympy/lattice.py",
+          "src/sympy/forms.py",
+          "src/sympy/__init__.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/lattice.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "SymPy diagonal bases, lattice shifts, bilinear forms and cached coordinate data."
+      },
+      "title": "Lattice coordinates and forms",
+      "kind": "subsystem",
+      "id": "project.coordinates"
+    },
+    "project.cones": {
+      "metadata": {
+        "sourcePaths": "src/sympy/cone.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/cone.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Ray-set reduction and dual-cone tests delegated to pycddlib."
+      },
+      "title": "Ray and cone operations",
+      "kind": "subsystem",
+      "id": "project.cones"
+    },
+    "project.sum_solver": {
+      "metadata": {
+        "sourcePaths": [
+          "src/sympy/qsolve.py",
+          "src/sympy/qsolve_class.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/qsolve.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Function and class alternatives for bounded sums with rational offsets."
+      },
+      "title": "Diagonal sum enumeration",
+      "kind": "subsystem",
+      "id": "project.sum_solver"
+    },
+    "project.sage_blocks": {
+      "metadata": {
+        "sourcePaths": [
+          "src/sympy/blocks_sage_original.py",
+          "src/sympy/qsolve_sage.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/blocks_sage_original.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "legacy"
+      ],
+      "description": {
+        "txt": "Bound-method replacements and copied numerical solver for SymPy engine."
+      },
+      "title": "Sage-backed alternative blocks",
+      "kind": "subsystem",
+      "id": "project.sage_blocks"
+    },
+    "project.coxiter_adapter": {
+      "metadata": {
+        "sourcePaths": [
+          "src/sage/coxiter.py",
+          "src/sympy/coxiter.py"
+        ],
+        "state": "graph.txt and answer.txt under selected CoxIter directory"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/coxiter.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Encode graphs, run coxiter -fv and parse finite-covolume text response."
+      },
+      "title": "CoxIter file and process adapters",
+      "kind": "subsystem",
+      "id": "project.coxiter_adapter"
+    },
+    "project.validation": {
+      "metadata": {
+        "sourcePaths": [
+          "tests/",
+          "src/sympy/tests.py",
+          "src/sympy/test-*.py",
+          "src/sympy/main.py",
+          "src/sympy/examples.py",
+          "src/sympy/inf_symm.py",
+          "src/sympy/lattices.yaml"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/tests/test_U.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "test"
+      ],
+      "description": {
+        "txt": "Sage test and usage scripts; SymPy tests, lattice fixtures, probes and profiling drivers."
+      },
+      "title": "Tests and experiment drivers",
+      "kind": "subsystem",
+      "id": "project.validation"
+    },
+    "project.tooling": {
+      "metadata": {
+        "sourcePaths": [
+          "pyproject.toml",
+          "justfile",
+          ".devcontainer/",
+          ".gitmodules",
+          ".gitignore",
+          "src/sympy/requirements.txt",
+          "src/CoxIter/.gitignore",
+          "local/.gitignore"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/pyproject.toml"
+        }
+      ],
+      "tags": [
+        "owned",
+        "build"
+      ],
+      "description": {
+        "txt": "Setuptools packages Sage modules; separate SymPy requirements and shared QC recipes."
+      },
+      "title": "Distribution and development",
+      "kind": "subsystem",
+      "id": "project.tooling"
+    }
+  },
+  "relations": {
+    "mz0wgq": {
+      "metadata": {
+        "evidence": "src/sage/vinal.py:Roots_decomposed_into"
+      },
+      "source": {
+        "model": "project.sage_engine"
+      },
+      "target": {
+        "model": "project.numeric_solver"
+      },
+      "id": "mz0wgq",
+      "title": "Solve each root-decomposition equation"
+    },
+    "1q77efe": {
+      "metadata": {
+        "evidence": "src/sage/qsolve.py:qform_minimum/qsolve"
+      },
+      "source": {
+        "model": "project.numeric_solver"
+      },
+      "target": {
+        "model": "numeric"
+      },
+      "id": "1q77efe",
+      "title": "Use arrays and conjugate-gradient minima"
+    },
+    "5417zq": {
+      "metadata": {
+        "evidence": "src/sage/vinal.py:VinAl.__init__/FundCone/is_FundPoly"
+      },
+      "source": {
+        "model": "project.sage_engine"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "5417zq",
+      "title": "Build lattices and dual cones"
+    },
+    "1aeov1m": {
+      "metadata": {
+        "evidence": "src/sage/vinal.py:is_FundPoly"
+      },
+      "source": {
+        "model": "project.sage_engine"
+      },
+      "target": {
+        "model": "project.coxiter_adapter"
+      },
+      "id": "1aeov1m",
+      "title": "Optionally delegate completion"
+    },
+    "12f2ndo": {
+      "metadata": {
+        "evidence": "src/sympy/vinal.py:class VinAl(Lattice)"
+      },
+      "source": {
+        "model": "project.sympy_engine"
+      },
+      "target": {
+        "model": "project.coordinates"
+      },
+      "id": "12f2ndo",
+      "title": "Inherit coordinate and shift model"
+    },
+    "uh8n9u": {
+      "metadata": {
+        "evidence": "src/sympy/lattice.py; forms.py:SymPy imports"
+      },
+      "source": {
+        "model": "project.coordinates"
+      },
+      "target": {
+        "model": "numeric"
+      },
+      "id": "uh8n9u",
+      "title": "Use symbolic matrices and arithmetic"
+    },
+    "j08ucx": {
+      "metadata": {
+        "evidence": "src/sympy/vinal.py:roots_with_shift"
+      },
+      "source": {
+        "model": "project.sympy_engine"
+      },
+      "target": {
+        "model": "project.sum_solver"
+      },
+      "id": "j08ucx",
+      "title": "Enumerate roots with fixed shift"
+    },
+    "1rg5q4h": {
+      "metadata": {
+        "evidence": "src/sympy/vinal.py:fundamental_cone"
+      },
+      "source": {
+        "model": "project.sympy_engine"
+      },
+      "target": {
+        "model": "project.cones"
+      },
+      "id": "1rg5q4h",
+      "title": "Construct fundamental ray cone"
+    },
+    "19xodhp": {
+      "metadata": {
+        "evidence": "src/sympy/cone.py:dual"
+      },
+      "source": {
+        "model": "project.cones"
+      },
+      "target": {
+        "model": "numeric"
+      },
+      "id": "19xodhp",
+      "title": "Convert inequalities to dual generators"
+    },
+    "m9dote": {
+      "metadata": {
+        "evidence": "src/sympy/vinal.py:VinAl.__init__"
+      },
+      "source": {
+        "model": "project.sympy_engine"
+      },
+      "target": {
+        "model": "project.sage_blocks"
+      },
+      "id": "m9dote",
+      "title": "Bind alternative Sage methods when selected"
+    },
+    "1bs6v9t": {
+      "metadata": {
+        "evidence": "src/sympy/blocks_sage_original.py:fundamental_cone"
+      },
+      "source": {
+        "model": "project.sage_blocks"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "1bs6v9t",
+      "title": "Use Sage cones and vectors"
+    },
+    "ud8ybr": {
+      "metadata": {
+        "evidence": "src/sympy/vinal.py:finished"
+      },
+      "source": {
+        "model": "project.sympy_engine"
+      },
+      "target": {
+        "model": "project.coxiter_adapter"
+      },
+      "id": "ud8ybr",
+      "title": "Check completion of accumulated roots"
+    },
+    "gn6nz2": {
+      "metadata": {
+        "evidence": "src/sage/coxiter.py:run; src/sympy/coxiter.py:run"
+      },
+      "source": {
+        "model": "project.coxiter_adapter"
+      },
+      "target": {
+        "model": "coxiter"
+      },
+      "id": "gn6nz2",
+      "title": "Write graph, execute shell command and parse answer file"
+    },
+    "1lcco45": {
+      "metadata": {
+        "evidence": "pyproject.toml:tool.setuptools"
+      },
+      "source": {
+        "model": "project.tooling"
+      },
+      "target": {
+        "model": "project.sage_engine"
+      },
+      "id": "1lcco45",
+      "title": "Install three top-level Sage modules"
+    },
+    "ofku95": {
+      "metadata": {
+        "evidence": "tests/test_U.py"
+      },
+      "source": {
+        "model": "project.validation"
+      },
+      "target": {
+        "model": "project.sage_engine"
+      },
+      "id": "ofku95",
+      "title": "Run root-count and usage scenarios"
+    },
+    "n0yfp2": {
+      "metadata": {
+        "evidence": "src/sympy/tests.py; src/sympy/main.py"
+      },
+      "source": {
+        "model": "project.validation"
+      },
+      "target": {
+        "model": "project.sympy_engine"
+      },
+      "id": "n0yfp2",
+      "title": "Exercise root and form drivers"
+    }
+  },
+  "globals": {
+    "predicates": {},
+    "dynamicPredicates": {},
+    "styles": {}
+  },
+  "views": {
+    "index": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Repository engines and external dependencies",
+      "id": "index",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "6bbwkv",
+          "parent": null,
+          "source": "project",
+          "target": "sage",
+          "label": "[...]",
+          "relations": [
+            "5417zq",
+            "1bs6v9t"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1c234r8",
+          "parent": null,
+          "source": "project",
+          "target": "numeric",
+          "label": "[...]",
+          "relations": [
+            "1q77efe",
+            "uh8n9u",
+            "19xodhp"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "16pbtc1",
+          "parent": null,
+          "source": "project",
+          "target": "coxiter",
+          "label": "Write graph, execute shell command and parse answer file",
+          "relations": [
+            "gn6nz2"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "6bbwkv",
+            "1c234r8",
+            "16pbtc1"
+          ],
+          "title": "vinal",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Installed Sage root-search library and separately retained SymPy implementation."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourceRevision": "dbc34fa33a02852eea571c9fabe3476ff3e14dc8"
+          },
+          "kind": "repository",
+          "navigateTo": "sage_path"
+        },
+        {
+          "id": "sage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "6bbwkv"
+          ],
+          "outEdges": [],
+          "title": "SageMath",
+          "modelRef": "sage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Lattice, matrix, vector and cone implementations used by Sage routes."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "numeric",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1c234r8"
+          ],
+          "outEdges": [],
+          "title": "Numerical and symbolic libraries",
+          "modelRef": "numeric",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "NumPy, SciPy, SymPy and pycddlib provide numerical, symbolic and polyhedral operations."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "coxiter",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "16pbtc1"
+          ],
+          "outEdges": [],
+          "title": "CoxIter executable",
+          "modelRef": "coxiter",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Separate program consuming graph text and producing completion response."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "externalProcess"
+        }
+      ],
+      "hash": "-quLBysY4pyRPlAW_xh1Pj6UDuGXgAerezvG0tF0Eeo"
+    },
+    "sage_path": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Installed Sage execution path",
+      "id": "sage_path",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "aohzda",
+          "parent": null,
+          "source": "project.sage_engine",
+          "target": "project.numeric_solver",
+          "label": "Solve each root-decomposition equation",
+          "relations": [
+            "mz0wgq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "141pnp9",
+          "parent": null,
+          "source": "project.sage_engine",
+          "target": "project.coxiter_adapter",
+          "label": "Optionally delegate completion",
+          "relations": [
+            "1aeov1m"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "6tx8io",
+          "parent": null,
+          "source": "project.sage_engine",
+          "target": "sage",
+          "label": "Build lattices and dual cones",
+          "relations": [
+            "5417zq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1kososf",
+          "parent": null,
+          "source": "project.numeric_solver",
+          "target": "numeric",
+          "label": "Use arrays and conjugate-gradient minima",
+          "relations": [
+            "1q77efe"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1qpz82h",
+          "parent": null,
+          "source": "project.coxiter_adapter",
+          "target": "coxiter",
+          "label": "Write graph, execute shell command and parse answer file",
+          "relations": [
+            "gn6nz2"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.sage_engine",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "aohzda",
+            "141pnp9",
+            "6tx8io"
+          ],
+          "title": "Installed Sage engine",
+          "modelRef": "project.sage_engine",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Construct lattice data, enumerate/filter roots, track bounded search and completion."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "src/sage/vinal.py",
+            "entrypoints": [
+              "VinAl",
+              "VinAl.FindRoots"
+            ],
+            "state": "Root list, candidate data, complete/truncated flags"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/vinal.py"
+            }
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "project.numeric_solver",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "aohzda"
+          ],
+          "outEdges": [
+            "1kososf"
+          ],
+          "title": "Quadratic numerical enumeration",
+          "modelRef": "project.numeric_solver",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Recursive solution enumeration using NumPy and SciPy continuous minima."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "src/sage/qsolve.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/qsolve.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.coxiter_adapter",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "141pnp9"
+          ],
+          "outEdges": [
+            "1qpz82h"
+          ],
+          "title": "CoxIter file and process adapters",
+          "modelRef": "project.coxiter_adapter",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Encode graphs, run coxiter -fv and parse finite-covolume text response."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/sage/coxiter.py",
+              "src/sympy/coxiter.py"
+            ],
+            "state": "graph.txt and answer.txt under selected CoxIter directory"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/coxiter.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "sage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "6tx8io"
+          ],
+          "outEdges": [],
+          "title": "SageMath",
+          "modelRef": "sage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Lattice, matrix, vector and cone implementations used by Sage routes."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "numeric",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1kososf"
+          ],
+          "outEdges": [],
+          "title": "Numerical and symbolic libraries",
+          "modelRef": "numeric",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "NumPy, SciPy, SymPy and pycddlib provide numerical, symbolic and polyhedral operations."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "coxiter",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1qpz82h"
+          ],
+          "outEdges": [],
+          "title": "CoxIter executable",
+          "modelRef": "coxiter",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Separate program consuming graph text and producing completion response."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "externalProcess"
+        }
+      ],
+      "hash": "q8YOl1agOxHHVdxA77nRj_EJR2JQ2ORUVh-yShPCBsA"
+    },
+    "sympy_path": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Separate SymPy execution path",
+      "id": "sympy_path",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1y66fno",
+          "parent": null,
+          "source": "project.sympy_engine",
+          "target": "project.coordinates",
+          "label": "Inherit coordinate and shift model",
+          "relations": [
+            "12f2ndo"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1l02b41",
+          "parent": null,
+          "source": "project.sympy_engine",
+          "target": "project.cones",
+          "label": "Construct fundamental ray cone",
+          "relations": [
+            "1rg5q4h"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "i2fmr4",
+          "parent": null,
+          "source": "project.sympy_engine",
+          "target": "project.sum_solver",
+          "label": "Enumerate roots with fixed shift",
+          "relations": [
+            "j08ucx"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "f5sr8g",
+          "parent": null,
+          "source": "project.sympy_engine",
+          "target": "project.sage_blocks",
+          "label": "Bind alternative Sage methods when selected",
+          "relations": [
+            "m9dote"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1qfgccj",
+          "parent": null,
+          "source": "project.sympy_engine",
+          "target": "project.coxiter_adapter",
+          "label": "Check completion of accumulated roots",
+          "relations": [
+            "ud8ybr"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1p92jez",
+          "parent": null,
+          "source": "project.coordinates",
+          "target": "numeric",
+          "label": "Use symbolic matrices and arithmetic",
+          "relations": [
+            "uh8n9u"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "195tedq",
+          "parent": null,
+          "source": "project.cones",
+          "target": "numeric",
+          "label": "Convert inequalities to dual generators",
+          "relations": [
+            "19xodhp"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1qpz82h",
+          "parent": null,
+          "source": "project.coxiter_adapter",
+          "target": "coxiter",
+          "label": "Write graph, execute shell command and parse answer file",
+          "relations": [
+            "gn6nz2"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.sympy_engine",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1y66fno",
+            "1l02b41",
+            "i2fmr4",
+            "f5sr8g",
+            "1qfgccj"
+          ],
+          "title": "Separate SymPy engine",
+          "modelRef": "project.sympy_engine",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Root search in diagonal coordinates with optional Sage method substitution."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "src/sympy/vinal.py",
+            "entrypoints": [
+              "VinAl",
+              "VinAl.run"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/vinal.py"
+            }
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "project.coordinates",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1y66fno"
+          ],
+          "outEdges": [
+            "1p92jez"
+          ],
+          "title": "Lattice coordinates and forms",
+          "modelRef": "project.coordinates",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "SymPy diagonal bases, lattice shifts, bilinear forms and cached coordinate data."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/sympy/lattice.py",
+              "src/sympy/forms.py",
+              "src/sympy/__init__.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/lattice.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.cones",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1l02b41"
+          ],
+          "outEdges": [
+            "195tedq"
+          ],
+          "title": "Ray and cone operations",
+          "modelRef": "project.cones",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Ray-set reduction and dual-cone tests delegated to pycddlib."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "src/sympy/cone.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/cone.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sum_solver",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "i2fmr4"
+          ],
+          "outEdges": [],
+          "title": "Diagonal sum enumeration",
+          "modelRef": "project.sum_solver",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Function and class alternatives for bounded sums with rational offsets."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/sympy/qsolve.py",
+              "src/sympy/qsolve_class.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/qsolve.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sage_blocks",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "f5sr8g"
+          ],
+          "outEdges": [],
+          "title": "Sage-backed alternative blocks",
+          "modelRef": "project.sage_blocks",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Bound-method replacements and copied numerical solver for SymPy engine."
+          },
+          "tags": [
+            "owned",
+            "legacy"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/sympy/blocks_sage_original.py",
+              "src/sympy/qsolve_sage.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/blocks_sage_original.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.coxiter_adapter",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1qfgccj"
+          ],
+          "outEdges": [
+            "1qpz82h"
+          ],
+          "title": "CoxIter file and process adapters",
+          "modelRef": "project.coxiter_adapter",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Encode graphs, run coxiter -fv and parse finite-covolume text response."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/sage/coxiter.py",
+              "src/sympy/coxiter.py"
+            ],
+            "state": "graph.txt and answer.txt under selected CoxIter directory"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/coxiter.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "numeric",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1p92jez",
+            "195tedq"
+          ],
+          "outEdges": [],
+          "title": "Numerical and symbolic libraries",
+          "modelRef": "numeric",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "NumPy, SciPy, SymPy and pycddlib provide numerical, symbolic and polyhedral operations."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "coxiter",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1qpz82h"
+          ],
+          "outEdges": [],
+          "title": "CoxIter executable",
+          "modelRef": "coxiter",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Separate program consuming graph text and producing completion response."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "externalProcess"
+        }
+      ],
+      "hash": "XHF865MEYGJeL-ryBzYd9UADEPda4NQjOwHy690TcV4"
+    },
+    "development": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Distribution and validation",
+      "id": "development",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1qqkaj7",
+          "parent": null,
+          "source": "project.tooling",
+          "target": "project.sage_engine",
+          "label": "Install three top-level Sage modules",
+          "relations": [
+            "1lcco45"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1uhhn40",
+          "parent": null,
+          "source": "project.validation",
+          "target": "project.sage_engine",
+          "label": "Run root-count and usage scenarios",
+          "relations": [
+            "ofku95"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "uzqzsu",
+          "parent": null,
+          "source": "project.validation",
+          "target": "project.sympy_engine",
+          "label": "Exercise root and form drivers",
+          "relations": [
+            "n0yfp2"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.tooling",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1qqkaj7"
+          ],
+          "title": "Distribution and development",
+          "modelRef": "project.tooling",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Setuptools packages Sage modules; separate SymPy requirements and shared QC recipes."
+          },
+          "tags": [
+            "owned",
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "pyproject.toml",
+              "justfile",
+              ".devcontainer/",
+              ".gitmodules",
+              ".gitignore",
+              "src/sympy/requirements.txt",
+              "src/CoxIter/.gitignore",
+              "local/.gitignore"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/pyproject.toml"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.validation",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1uhhn40",
+            "uzqzsu"
+          ],
+          "title": "Tests and experiment drivers",
+          "modelRef": "project.validation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Sage test and usage scripts; SymPy tests, lattice fixtures, probes and profiling drivers."
+          },
+          "tags": [
+            "owned",
+            "test"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "tests/",
+              "src/sympy/tests.py",
+              "src/sympy/test-*.py",
+              "src/sympy/main.py",
+              "src/sympy/examples.py",
+              "src/sympy/inf_symm.py",
+              "src/sympy/lattices.yaml"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/tests/test_U.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.sage_engine",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1qqkaj7",
+            "1uhhn40"
+          ],
+          "outEdges": [],
+          "title": "Installed Sage engine",
+          "modelRef": "project.sage_engine",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Construct lattice data, enumerate/filter roots, track bounded search and completion."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "src/sage/vinal.py",
+            "entrypoints": [
+              "VinAl",
+              "VinAl.FindRoots"
+            ],
+            "state": "Root list, candidate data, complete/truncated flags"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sage/vinal.py"
+            }
+          ],
+          "kind": "library"
+        },
+        {
+          "id": "project.sympy_engine",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "uzqzsu"
+          ],
+          "outEdges": [],
+          "title": "Separate SymPy engine",
+          "modelRef": "project.sympy_engine",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Root search in diagonal coordinates with optional Sage method substitution."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "src/sympy/vinal.py",
+            "entrypoints": [
+              "VinAl",
+              "VinAl.run"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/vinal/blob/dbc34fa33a02852eea571c9fabe3476ff3e14dc8/src/sympy/vinal.py"
+            }
+          ],
+          "kind": "library"
+        }
+      ],
+      "hash": "NtGckMpWcNfZq5VPXRZgU2uAp76BwoR68n3rKfmxsDw"
+    }
+  },
+  "deployments": {
+    "elements": {},
+    "relations": {}
+  },
+  "imports": {},
+  "manualLayouts": {}
+}

@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+src/sage/coxiter.py
+src/sage/qsolve.py
+src/sage/vinal.py
+src/sage/vinal.egg-info/PKG-INFO
+src/sage/vinal.egg-info/SOURCES.txt
+src/sage/vinal.egg-info/dependency_links.txt
+src/sage/vinal.egg-info/requires.txt
+src/sage/vinal.egg-info/top_level.txt
+tests/test_U.py
